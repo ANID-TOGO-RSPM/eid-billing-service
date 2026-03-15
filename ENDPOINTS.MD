@@ -20,6 +20,20 @@ Base URL: `/api`
 - `GET /api/partners`  
   Description: Liste tous les partenaires.
 
+- `PUT /api/partners/{partnerId}/info`  
+  Description: Cree ou met a jour les infos d'un partenaire.
+  Body JSON:
+  - `nif` (string)
+  - `domaineActivite` (string)
+  - `emailEntite` (string)
+  - `adresseEntite` (string)
+
+- `GET /api/partners/{partnerId}/info`  
+  Description: Recupere les infos d'un partenaire.
+
+- `GET /api/partners/info`  
+  Description: Liste toutes les infos des partenaires.
+
 ## Transactions
 
 - `POST /api/transactions`  

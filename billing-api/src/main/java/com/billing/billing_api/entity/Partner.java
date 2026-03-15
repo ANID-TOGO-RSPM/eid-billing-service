@@ -26,4 +26,7 @@ public class Partner {
     @OneToMany(mappedBy = "partner", cascade = CascadeType.ALL)
     @JsonManagedReference
     private List<Transaction> transactions;
+
+    @OneToOne(mappedBy = "partner", cascade = CascadeType.ALL)
+    private PartnerInfo partnerInfo;
 }

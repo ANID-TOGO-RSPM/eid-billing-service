@@ -11,27 +11,278 @@
       "name": "Authentification",
       "item": [
         {
-          "name": "login",
+          "name": "Login",
           "request": {
+            "auth": { "type": "noauth" },
             "method": "POST",
-            "header": [],
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\":\"admin123\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
+              "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin123\"\r\n}",
+              "options": { "raw": { "language": "json" } }
             },
             "url": {
-              "raw": "{{API_URL}}/login",
-              "host": [
-                "{{API_URL}}"
-              ],
-              "path": [
-                "login"
-              ]
+              "raw": "{{API_URL}}/auth/login",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "auth", "login" ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.token) {",
+                  "  pm.collectionVariables.set('TOKEN', json.token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"admin\",\r\n  \"password\": \"admin123\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{API_URL}}/auth/login",
+                  "host": [ "{{API_URL}}" ],
+                  "path": [ "auth", "login" ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\r\n  \"token\": \"<JWT>\",\r\n  \"username\": \"admin\"\r\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Partenaires (apim_metrics)",
+      "item": [
+        {
+          "name": "Create Partner",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"applicationName\": \"UTB\"\r\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{API_URL}}/partners",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "partners" ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"applicationName\": \"UTB\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{API_URL}}/partners",
+                  "host": [ "{{API_URL}}" ],
+                  "path": [ "partners" ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "body": "{\r\n  \"applicationId\": 1,\r\n  \"applicationName\": \"UTB\",\r\n  \"info\": null\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Partners",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/partners",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "partners" ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{API_URL}}/partners",
+                  "host": [ "{{API_URL}}" ],
+                  "path": [ "partners" ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "[\r\n  {\r\n    \"applicationId\": 1,\r\n    \"applicationName\": \"UTB\",\r\n    \"info\": {\r\n      \"id\": 1,\r\n      \"applicationId\": 1,\r\n      \"nif\": \"NIF-UTB-001\",\r\n      \"domaineActivite\": \"Banque\",\r\n      \"emailEntite\": \"contact@utb.tg\",\r\n      \"adresseEntite\": \"Lome\"\r\n    }\r\n  }\r\n]"
+            }
+          ]
+        },
+        {
+          "name": "Upsert Partner Info",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nif\": \"NIF-UTB-001\",\r\n  \"domaineActivite\": \"Banque\",\r\n  \"emailEntite\": \"contact@utb.tg\",\r\n  \"adresseEntite\": \"Lome\"\r\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{API_URL}}/partners/{{partnerId}}/info",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "partners", "{{partnerId}}", "info" ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  { "key": "Content-Type", "value": "application/json" }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nif\": \"NIF-UTB-001\",\r\n  \"domaineActivite\": \"Banque\",\r\n  \"emailEntite\": \"contact@utb.tg\",\r\n  \"adresseEntite\": \"Lome\"\r\n}"
+                },
+                "url": {
+                  "raw": "{{API_URL}}/partners/{{partnerId}}/info",
+                  "host": [ "{{API_URL}}" ],
+                  "path": [ "partners", "{{partnerId}}", "info" ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\r\n  \"id\": 1,\r\n  \"applicationId\": 1,\r\n  \"nif\": \"NIF-UTB-001\",\r\n  \"domaineActivite\": \"Banque\",\r\n  \"emailEntite\": \"contact@utb.tg\",\r\n  \"adresseEntite\": \"Lome\"\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Partner Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/partners/{{partnerId}}/info",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "partners", "{{partnerId}}", "info" ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{API_URL}}/partners/{{partnerId}}/info",
+                  "host": [ "{{API_URL}}" ],
+                  "path": [ "partners", "{{partnerId}}", "info" ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\r\n  \"id\": 1,\r\n  \"applicationId\": 1,\r\n  \"nif\": \"NIF-UTB-001\",\r\n  \"domaineActivite\": \"Banque\",\r\n  \"emailEntite\": \"contact@utb.tg\",\r\n  \"adresseEntite\": \"Lome\"\r\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Partner Infos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/partners/info",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "partners", "info" ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{API_URL}}/partners/info",
+                  "host": [ "{{API_URL}}" ],
+                  "path": [ "partners", "info" ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "[\r\n  {\r\n    \"id\": 1,\r\n    \"applicationId\": 1,\r\n    \"nif\": \"NIF-UTB-001\",\r\n    \"domaineActivite\": \"Banque\",\r\n    \"emailEntite\": \"contact@utb.tg\",\r\n    \"adresseEntite\": \"Lome\"\r\n  }\r\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Transactions",
+      "item": [
+        {
+          "name": "Create Transaction",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"partnerId\": 1,\r\n  \"ipAddress\": \"10.0.0.10\",\r\n  \"apiEndpoint\": \"/v1/kyc\",\r\n  \"amount\": 1000,\r\n  \"status\": \"VALIDATED\"\r\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{API_URL}}/transactions",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "transactions" ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Transactions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/transactions",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "transactions" ]
             }
           },
           "response": []
@@ -39,28 +290,149 @@
       ]
     },
     {
-      "name": "Partners",
+      "name": "Factures",
       "item": [
         {
-          "name": "New Request",
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
+          "name": "Generate Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"partnerId\": 1,\r\n  \"periodStart\": \"2026-03-01\",\r\n  \"periodEnd\": \"2026-03-31\",\r\n  \"taxRate\": 18\r\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{API_URL}}/invoices/generate",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "invoices", "generate" ]
+            }
           },
+          "response": []
+        },
+        {
+          "name": "List Invoices",
           "request": {
             "method": "GET",
             "header": [],
+            "url": {
+              "raw": "{{API_URL}}/invoices",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "invoices" ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Download Invoice PDF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/invoices/{{invoiceId}}/download",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "invoices", "{{invoiceId}}", "download" ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Paiements",
+      "item": [
+        {
+          "name": "Create Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\":\"admin123\"\r\n}"
+              "raw": "{\r\n  \"invoiceId\": 1,\r\n  \"amount\": 1180,\r\n  \"paymentMethod\": \"VIREMENT\",\r\n  \"paymentDate\": \"2026-03-15\"\r\n}",
+              "options": { "raw": { "language": "json" } }
             },
             "url": {
-              "raw": "{{API_URL}}/partners",
-              "host": [
-                "{{API_URL}}"
-              ],
-              "path": [
-                "partners"
-              ]
+              "raw": "{{API_URL}}/payments",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "payments" ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tarification API",
+      "item": [
+        {
+          "name": "Create Pricing",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"endpointName\": \"/v1/kyc\",\r\n  \"unitPrice\": 1000,\r\n  \"description\": \"Tarif KYC\"\r\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": {
+              "raw": "{{API_URL}}/pricing",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "pricing" ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Pricing",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/pricing",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "pricing" ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Get Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/dashboard",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "dashboard" ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Historique Factures",
+      "item": [
+        {
+          "name": "List Invoice History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/invoice-history",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "invoice-history" ]
             }
           },
           "response": []
@@ -69,36 +441,19 @@
     }
   ],
   "auth": {
-    "type": "bearer"
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{TOKEN}}", "type": "string" }
+    ]
   },
   "event": [
-    {
-      "listen": "prerequest",
-      "script": {
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    },
-    {
-      "listen": "test",
-      "script": {
-        "type": "text/javascript",
-        "packages": {},
-        "requests": {},
-        "exec": [
-          ""
-        ]
-      }
-    }
+    { "listen": "prerequest", "script": { "type": "text/javascript", "exec": [""] } },
+    { "listen": "test", "script": { "type": "text/javascript", "exec": [""] } }
   ],
   "variable": [
-    {
-      "key": "API_URL",
-      "value": ""
-    }
+    { "key": "API_URL", "value": "http://localhost:8080/api" },
+    { "key": "TOKEN", "value": "" },
+    { "key": "partnerId", "value": "1" },
+    { "key": "invoiceId", "value": "1" }
   ]
 }

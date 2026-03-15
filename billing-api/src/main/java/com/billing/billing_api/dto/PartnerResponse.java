@@ -8,4 +8,5 @@ import lombok.Data;
 public class PartnerResponse {
     private Long applicationId;
     private String applicationName;
+    private PartnerInfoResponse info;
 }
