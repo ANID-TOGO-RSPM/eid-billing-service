@@ -3,7 +3,7 @@ spring:
     name: billing-api
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/billing_db
+    url: jdbc:postgresql://localhost:5432/e_id_billing
     username: postgres
     password: admin 
     driver-class-name: org.postgresql.Driver
@@ -16,5 +16,3 @@ spring:
 
 server:
   port: 8080
-
-ZG9PQDfxfuEt
