@@ -1,0 +1,10 @@
+spring:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-local.sql
+
+app:
+  security:
+    default-admin-username: admin
+    default-admin-password: admin123

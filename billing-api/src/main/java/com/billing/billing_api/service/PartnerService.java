@@ -21,8 +21,8 @@ public class PartnerService {
 
     public PartnerResponse createPartner(PartnerRequest request) {
 
-        if (partnerRepository.existsByRepresentativeEmail(request.getRepresentativeEmail())) {
-            throw new RuntimeException("Email already exists");
+        if (partnerRepository.existsByApplicationName(request.getApplicationName())) {
+            throw new RuntimeException("Application name already exists");
         }
 
         Partner partner = PartnerMapper.toEntity(request);

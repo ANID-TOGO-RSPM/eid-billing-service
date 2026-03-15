@@ -12,7 +12,7 @@ public class TransactionMapper {
                 .apiEndpoint(transaction.getApiEndpoint())
                 .amount(transaction.getAmount())
                 .status(transaction.getStatus())
-                .partnerName(transaction.getPartner().getEntityName())
+                .partnerName(transaction.getPartner().getApplicationName())
                 .build();
     }
 }

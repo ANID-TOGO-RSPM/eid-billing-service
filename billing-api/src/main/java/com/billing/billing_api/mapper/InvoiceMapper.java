@@ -10,7 +10,7 @@ public class InvoiceMapper {
         return InvoiceResponse.builder()
                 .id(invoice.getId())
                 .invoiceNumber(invoice.getInvoiceNumber())
-                .partnerName(invoice.getPartner().getEntityName())
+                .partnerName(invoice.getPartner().getApplicationName())
                 .amountHt(invoice.getAmountHt())
                 .taxRate(invoice.getTaxRate())
                 .amountTtc(invoice.getAmountTtc())

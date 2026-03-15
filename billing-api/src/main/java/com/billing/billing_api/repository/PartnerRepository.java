@@ -6,9 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface PartnerRepository extends JpaRepository<Partner, Long> {
-
-    boolean existsByRepresentativeEmail(String representativeEmail);
-
-    boolean existsByEntityName(String entityName);
-
+    boolean existsByApplicationName(String applicationName);
 }

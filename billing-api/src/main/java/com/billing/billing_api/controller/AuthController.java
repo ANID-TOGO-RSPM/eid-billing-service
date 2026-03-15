@@ -1,33 +1,43 @@
 package com.billing.billing_api.controller;
 
+import com.billing.billing_api.dto.AuthRequest;
+import com.billing.billing_api.dto.AuthResponse;
 import com.billing.billing_api.security.JwtService;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
 
     private final JwtService jwtService;
+    private final AuthenticationManager authenticationManager;
 
-    public AuthController(JwtService jwtService) {
+    public AuthController(JwtService jwtService,
+                          AuthenticationManager authenticationManager) {
         this.jwtService = jwtService;
+        this.authenticationManager = authenticationManager;
     }
 
     @PostMapping("/login")
-    public Map<String,String> login(@RequestBody Map<String,String> request){
+    public AuthResponse login(@RequestBody AuthRequest request) {
 
-        String username = request.get("username");
-        String password = request.get("password");
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        request.getUsername(),
+                        request.getPassword()
+                )
+        );
 
-        if(username.equals("admin") && password.equals("admin123")){
+        UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+        String token = jwtService.generateToken(userDetails);
 
-            String token = jwtService.generateToken(username);
-
-            return Map.of("token", token);
-        }
-
-        throw new RuntimeException("Invalid credentials");
+        return AuthResponse.builder()
+                .token(token)
+                .username(userDetails.getUsername())
+                .build();
     }
 }

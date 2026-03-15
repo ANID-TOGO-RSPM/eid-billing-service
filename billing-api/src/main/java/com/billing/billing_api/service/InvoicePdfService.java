@@ -41,7 +41,7 @@ public class InvoicePdfService {
 
             document.add(new Paragraph(" "));
             document.add(new Paragraph("Invoice Number: " + invoice.getInvoiceNumber(), normalFont));
-            document.add(new Paragraph("Partner: " + invoice.getPartner().getEntityName(), normalFont));
+            document.add(new Paragraph("Partner: " + invoice.getPartner().getApplicationName(), normalFont));
             document.add(new Paragraph("Status: " + invoice.getStatus(), normalFont));
 
             document.add(new Paragraph(" "));

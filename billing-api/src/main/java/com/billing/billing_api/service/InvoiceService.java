@@ -26,9 +26,9 @@ public class InvoiceService {
     private final ApiPricingRepository apiPricingRepository;
 
     public InvoiceService(InvoiceRepository invoiceRepository,
-                          PartnerRepository partnerRepository,
-                          TransactionRepository transactionRepository,
-                          ApiPricingRepository apiPricingRepository) {
+            PartnerRepository partnerRepository,
+            TransactionRepository transactionRepository,
+            ApiPricingRepository apiPricingRepository) {
 
         this.invoiceRepository = invoiceRepository;
         this.partnerRepository = partnerRepository;
@@ -42,23 +42,20 @@ public class InvoiceService {
                 .orElseThrow(() -> new RuntimeException("Partner not found"));
 
         LocalDateTime start = request.getPeriodStart().atStartOfDay();
-        LocalDateTime end = request.getPeriodEnd().atTime(23,59,59);
+        LocalDateTime end = request.getPeriodEnd().atTime(23, 59, 59);
 
-        List<Transaction> transactions =
-                transactionRepository.findByPartnerIdAndTimestampBetween(
-                        partner.getId(),
-                        start,
-                        end
-                );
+        List<Transaction> transactions = transactionRepository.findByPartnerApplicationIdAndTimestampBetween(
+                partner.getApplicationId(),
+                start,
+                end);
 
         double totalHt = 0;
 
-        for(Transaction t : transactions){
+        for (Transaction t : transactions) {
 
-            ApiPricing pricing =
-                    apiPricingRepository.findByEndpointName(t.getApiEndpoint());
+            ApiPricing pricing = apiPricingRepository.findByEndpointName(t.getApiEndpoint());
 
-            if(pricing != null){
+            if (pricing != null) {
                 totalHt += pricing.getUnitPrice();
             }
         }
@@ -83,14 +80,14 @@ public class InvoiceService {
         return InvoiceMapper.toResponse(invoice);
     }
 
-    private String generateInvoiceNumber(){
+    private String generateInvoiceNumber() {
 
         long count = invoiceRepository.count() + 1;
 
         return "INV-" + LocalDateTime.now().getYear() + "-" + count;
     }
 
-    public List<InvoiceResponse> getAllInvoices(){
+    public List<InvoiceResponse> getAllInvoices() {
 
         return invoiceRepository.findAll()
                 .stream()
