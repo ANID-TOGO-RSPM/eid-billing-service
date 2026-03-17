@@ -49,3 +49,10 @@ Importer la collection:
 Variables:
 - `API_URL` = `http://localhost:8080/api`
 - `TOKEN` = token JWT obtenu via `/api/auth/login`
+
+## Swagger (OpenAPI)
+UI Swagger:
+- `http://localhost:8080/swagger-ui/index.html`
+
+Spec OpenAPI:
+- `http://localhost:8080/v3/api-docs`
