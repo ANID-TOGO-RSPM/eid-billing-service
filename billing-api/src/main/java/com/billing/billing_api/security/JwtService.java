@@ -4,6 +4,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,9 @@ public class JwtService {
     private static final String SECRET =
             "mysecretkeymysecretkeymysecretkeymysecretkey";
 
+    @Value("${jwt.expiration:3600}")
+    private long jwtExpirationSeconds;
+
     private Key getKey() {
         return Keys.hmacShaKeyFor(SECRET.getBytes());
     }
@@ -31,7 +35,7 @@ public class JwtService {
                 .setSubject(userDetails.getUsername())
                 .claim("authorities", authorities)
                 .setIssuedAt(new Date())
-                .setExpiration(new Date(System.currentTimeMillis() + 86400000))
+                .setExpiration(new Date(System.currentTimeMillis() + (jwtExpirationSeconds * 1000)))
                 .signWith(getKey(), SignatureAlgorithm.HS256)
                 .compact();
     }

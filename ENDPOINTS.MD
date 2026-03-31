@@ -12,21 +12,14 @@ Base URL: `/api`
 
 ## Partenaires (apim_metrics)
 
-- `POST /api/partners`  
-  Description: Cree un partenaire a partir de `application_name`.
-  Body JSON:
-  - `applicationName` (string)
-
 - `GET /api/partners`  
-  Description: Liste tous les partenaires.
-
-- `PUT /api/partners/{partnerId}/info`  
-  Description: Cree ou met a jour les infos d'un partenaire.
-  Body JSON:
-  - `nif` (string)
-  - `domaineActivite` (string)
-  - `emailEntite` (string)
-  - `adresseEntite` (string)
+  Description: Liste les partenaires avec pagination et recherche.
+  Query params:
+  - `applicationName` (string, optionnel)
+  - `page` (number, defaut 0)
+  - `size` (number, defaut 10)
+  - `sortBy` (string, defaut `applicationName`)
+  - `direction` (string, defaut `asc`)
 
 - `GET /api/partners/{partnerId}/info`  
   Description: Recupere les infos d'un partenaire.
@@ -35,15 +28,6 @@ Base URL: `/api`
   Description: Liste toutes les infos des partenaires.
 
 ## Transactions
-
-- `POST /api/transactions`  
-  Description: Cree une transaction.
-  Body JSON:
-  - `partnerId` (number)
-  - `ipAddress` (string)
-  - `apiEndpoint` (string)
-  - `amount` (number)
-  - `status` (string)
 
 - `GET /api/transactions`  
   Description: Liste toutes les transactions.
@@ -76,13 +60,6 @@ Base URL: `/api`
 
 ## Tarification API
 
-- `POST /api/pricing`  
-  Description: Cree un tarif pour un endpoint.
-  Body JSON:
-  - `endpointName` (string)
-  - `unitPrice` (number)
-  - `description` (string)
-
 - `GET /api/pricing`  
   Description: Liste tous les tarifs.
 
@@ -90,6 +67,18 @@ Base URL: `/api`
 
 - `GET /api/dashboard`  
   Description: Retourne un resume global (partenaires, transactions, factures, paiements).
+
+- `GET /api/dashboard/partners-ranking`  
+  Description: Classe les partenaires selon leur consommation d'API et leurs paiements.
+
+- `GET /api/dashboard/delinquent-payments`  
+  Description: Liste tous les partenaires ayant des factures impayees ou partiellement payees.
+
+- `GET /api/dashboard/financial-summary`  
+  Description: Resume financier consolide du systeme.
+
+- `GET /api/dashboard/transactions-summary`  
+  Description: Resume des transactions par periode et par type.
 
 ## Historique des factures
 

@@ -1,0 +1,17 @@
+package com.billing.billing_api.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class FinancialSummaryResponse {
+    private Long totalInvoices;
+    private Double totalInvoiced;
+    private Double totalPaid;
+    private Double totalOutstanding;
+}

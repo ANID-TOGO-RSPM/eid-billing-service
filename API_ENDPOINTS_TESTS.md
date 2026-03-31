@@ -40,84 +40,44 @@ Authorization: Bearer <JWT>
 
 ## Partenaires
 
-### POST /api/partners
-But: Creer un partenaire.
-
-Requete (exemple):
-```bash
-curl -X POST "http://localhost:8080/api/partners" \
-  -H "Authorization: Bearer <JWT>" \
-  -H "Content-Type: application/json" \
-  -d '{"applicationName":"UTB"}'
-```
-
-Reponse attendue (200):
-```json
-{
-  "applicationId": 1,
-  "applicationName": "UTB",
-  "info": null
-}
-```
-
 ### GET /api/partners
-But: Lister tous les partenaires.
+But: Lister les partenaires (pagination et recherche).
 
 Requete (exemple):
 ```bash
-curl -X GET "http://localhost:8080/api/partners" \
+curl -X GET "http://localhost:8080/api/partners?page=0&size=10&sortBy=applicationName&direction=asc" \
   -H "Authorization: Bearer <JWT>"
 ```
 
 Reponse attendue (200):
 ```json
-[
-  {
-    "applicationId": 1,
-    "applicationName": "UTB",
-    "info": {
-      "id": 1,
+{
+  "content": [
+    {
       "applicationId": 1,
-      "nif": "NIF-UTB-001",
-      "domaineActivite": "Banque",
-      "emailEntite": "contact@utb.tg",
-      "adresseEntite": "Lome"
+      "applicationName": "UTB",
+      "info": {
+        "id": 1,
+        "applicationId": 1,
+        "nif": "NIF-UTB-001",
+        "domaineActivite": "Banque",
+        "emailEntite": "contact@utb.tg",
+        "adresseEntite": "Lome"
+      }
     }
-  }
-]
+  ],
+  "pageable": {
+    "pageNumber": 0,
+    "pageSize": 10
+  },
+  "totalElements": 1,
+  "totalPages": 1
+}
 ```
 
 ---
 
 ## Infos Partenaires
-
-### PUT /api/partners/{partnerId}/info
-But: Creer ou mettre a jour les infos d'un partenaire.
-
-Requete (exemple):
-```bash
-curl -X PUT "http://localhost:8080/api/partners/1/info" \
-  -H "Authorization: Bearer <JWT>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "nif":"NIF-UTB-001",
-    "domaineActivite":"Banque",
-    "emailEntite":"contact@utb.tg",
-    "adresseEntite":"Lome"
-  }'
-```
-
-Reponse attendue (200):
-```json
-{
-  "id": 1,
-  "applicationId": 1,
-  "nif": "NIF-UTB-001",
-  "domaineActivite": "Banque",
-  "emailEntite": "contact@utb.tg",
-  "adresseEntite": "Lome"
-}
-```
 
 ### GET /api/partners/{partnerId}/info
 But: Recuperer les infos d'un partenaire.
@@ -167,35 +127,6 @@ Reponse attendue (200):
 
 ## Transactions
 
-### POST /api/transactions
-But: Creer une transaction.
-
-Requete (exemple):
-```bash
-curl -X POST "http://localhost:8080/api/transactions" \
-  -H "Authorization: Bearer <JWT>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "partnerId": 1,
-    "ipAddress": "127.0.0.1",
-    "apiEndpoint": "/api/test",
-    "amount": 100.0,
-    "status": "SUCCESS"
-  }'
-```
-
-Reponse attendue (200):
-```json
-{
-  "id": 1,
-  "partnerId": 1,
-  "ipAddress": "127.0.0.1",
-  "apiEndpoint": "/api/test",
-  "amount": 100.0,
-  "status": "SUCCESS"
-}
-```
-
 ### GET /api/transactions
 But: Lister toutes les transactions.
 
@@ -210,11 +141,10 @@ Reponse attendue (200):
 [
   {
     "id": 1,
-    "partnerId": 1,
-    "ipAddress": "127.0.0.1",
-    "apiEndpoint": "/api/test",
-    "amount": 100.0,
-    "status": "SUCCESS"
+    "apiEndpoint": "/v1/kyc",
+    "amount": 1000,
+    "status": "VALIDATED",
+    "partnerName": "UTB"
   }
 ]
 ```
@@ -324,31 +254,6 @@ Reponse attendue (200):
 
 ## Tarification API
 
-### POST /api/pricing
-But: Creer un tarif d'endpoint.
-
-Requete (exemple):
-```bash
-curl -X POST "http://localhost:8080/api/pricing" \
-  -H "Authorization: Bearer <JWT>" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "endpointName": "/api/test",
-    "unitPrice": 100,
-    "description": "Tarif test"
-  }'
-```
-
-Reponse attendue (200):
-```json
-{
-  "id": 1,
-  "endpointName": "/api/test",
-  "unitPrice": 100,
-  "description": "Tarif test"
-}
-```
-
 ### GET /api/pricing
 But: Lister tous les tarifs.
 
@@ -363,8 +268,8 @@ Reponse attendue (200):
 [
   {
     "id": 1,
-    "endpointName": "/api/test",
-    "unitPrice": 100,
+    "endpointName": "/v1/kyc",
+    "unitPrice": 1000,
     "description": "Tarif test"
   }
 ]
@@ -390,6 +295,93 @@ Reponse attendue (200):
   "totalTransactions": 10,
   "totalInvoices": 3,
   "totalPayments": 1
+}
+```
+
+### GET /api/dashboard/partners-ranking
+But: Classer les partenaires selon leur consommation d'API et leurs paiements.
+
+Requete (exemple):
+```bash
+curl -X GET "http://localhost:8080/api/dashboard/partners-ranking" \
+  -H "Authorization: Bearer <JWT>"
+```
+
+Reponse attendue (200):
+```json
+[
+  {
+    "partnerId": 1,
+    "applicationName": "UTB",
+    "totalTransactions": 120,
+    "totalTransactionAmount": 240000,
+    "totalPaidAmount": 180000
+  }
+]
+```
+
+### GET /api/dashboard/delinquent-payments
+But: Lister les partenaires avec des factures impayees ou partiellement payees.
+
+Requete (exemple):
+```bash
+curl -X GET "http://localhost:8080/api/dashboard/delinquent-payments" \
+  -H "Authorization: Bearer <JWT>"
+```
+
+Reponse attendue (200):
+```json
+[
+  {
+    "partnerId": 1,
+    "applicationName": "UTB",
+    "unpaidInvoiceCount": 2,
+    "totalInvoiced": 150000,
+    "totalPaid": 50000,
+    "totalOutstanding": 100000
+  }
+]
+```
+
+### GET /api/dashboard/financial-summary
+But: Resume financier consolide du systeme.
+
+Requete (exemple):
+```bash
+curl -X GET "http://localhost:8080/api/dashboard/financial-summary" \
+  -H "Authorization: Bearer <JWT>"
+```
+
+Reponse attendue (200):
+```json
+{
+  "totalInvoices": 5,
+  "totalInvoiced": 250000,
+  "totalPaid": 180000,
+  "totalOutstanding": 70000
+}
+```
+
+### GET /api/dashboard/transactions-summary
+But: Resume des transactions par periode et par type.
+
+Requete (exemple):
+```bash
+curl -X GET "http://localhost:8080/api/dashboard/transactions-summary" \
+  -H "Authorization: Bearer <JWT>"
+```
+
+Reponse attendue (200):
+```json
+{
+  "totalTransactions": 120,
+  "totalAmount": 240000,
+  "byType": [
+    {"apiEndpoint": "/v1/kyc", "totalTransactions": 80, "totalAmount": 160000}
+  ],
+  "byPeriod": [
+    {"period": "2026-03", "totalTransactions": 120, "totalAmount": 240000}
+  ]
 }
 ```
 
@@ -429,4 +421,4 @@ Reponse attendue (200):
 ---
 
 ## Remarque
-Les exemples ci-dessus sont basés sur les seeders locaux et sur les schemas actuels. Les valeurs peuvent varier selon l'environnement.
+Les exemples ci-dessus sont bases sur les seeders locaux et sur les schemas actuels. Les valeurs peuvent varier selon l'environnement.

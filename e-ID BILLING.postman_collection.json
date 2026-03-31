@@ -74,57 +74,20 @@
       "name": "Partenaires (apim_metrics)",
       "item": [
         {
-          "name": "Create Partner",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"applicationName\": \"UTB\"\r\n}",
-              "options": { "raw": { "language": "json" } }
-            },
-            "url": {
-              "raw": "{{API_URL}}/partners",
-              "host": [ "{{API_URL}}" ],
-              "path": [ "partners" ]
-            }
-          },
-          "response": [
-            {
-              "name": "201 Created",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  { "key": "Content-Type", "value": "application/json" }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n  \"applicationName\": \"UTB\"\r\n}"
-                },
-                "url": {
-                  "raw": "{{API_URL}}/partners",
-                  "host": [ "{{API_URL}}" ],
-                  "path": [ "partners" ]
-                }
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "json",
-              "body": "{\r\n  \"applicationId\": 1,\r\n  \"applicationName\": \"UTB\",\r\n  \"info\": null\r\n}"
-            }
-          ]
-        },
-        {
-          "name": "List Partners",
+          "name": "List Partners (Paged)",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{API_URL}}/partners",
+              "raw": "{{API_URL}}/partners?page=0&size=10&sortBy=applicationName&direction=asc",
               "host": [ "{{API_URL}}" ],
-              "path": [ "partners" ]
+              "path": [ "partners" ],
+              "query": [
+                { "key": "page", "value": "0" },
+                { "key": "size", "value": "10" },
+                { "key": "sortBy", "value": "applicationName" },
+                { "key": "direction", "value": "asc" }
+              ]
             }
           },
           "response": [
@@ -134,58 +97,21 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{API_URL}}/partners",
+                  "raw": "{{API_URL}}/partners?page=0&size=10&sortBy=applicationName&direction=asc",
                   "host": [ "{{API_URL}}" ],
-                  "path": [ "partners" ]
+                  "path": [ "partners" ],
+                  "query": [
+                    { "key": "page", "value": "0" },
+                    { "key": "size", "value": "10" },
+                    { "key": "sortBy", "value": "applicationName" },
+                    { "key": "direction", "value": "asc" }
+                  ]
                 }
               },
               "status": "OK",
               "code": 200,
               "_postman_previewlanguage": "json",
-              "body": "[\r\n  {\r\n    \"applicationId\": 1,\r\n    \"applicationName\": \"UTB\",\r\n    \"info\": {\r\n      \"id\": 1,\r\n      \"applicationId\": 1,\r\n      \"nif\": \"NIF-UTB-001\",\r\n      \"domaineActivite\": \"Banque\",\r\n      \"emailEntite\": \"contact@utb.tg\",\r\n      \"adresseEntite\": \"Lome\"\r\n    }\r\n  }\r\n]"
-            }
-          ]
-        },
-        {
-          "name": "Upsert Partner Info",
-          "request": {
-            "method": "PUT",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"nif\": \"NIF-UTB-001\",\r\n  \"domaineActivite\": \"Banque\",\r\n  \"emailEntite\": \"contact@utb.tg\",\r\n  \"adresseEntite\": \"Lome\"\r\n}",
-              "options": { "raw": { "language": "json" } }
-            },
-            "url": {
-              "raw": "{{API_URL}}/partners/{{partnerId}}/info",
-              "host": [ "{{API_URL}}" ],
-              "path": [ "partners", "{{partnerId}}", "info" ]
-            }
-          },
-          "response": [
-            {
-              "name": "200 OK",
-              "originalRequest": {
-                "method": "PUT",
-                "header": [
-                  { "key": "Content-Type", "value": "application/json" }
-                ],
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\r\n  \"nif\": \"NIF-UTB-001\",\r\n  \"domaineActivite\": \"Banque\",\r\n  \"emailEntite\": \"contact@utb.tg\",\r\n  \"adresseEntite\": \"Lome\"\r\n}"
-                },
-                "url": {
-                  "raw": "{{API_URL}}/partners/{{partnerId}}/info",
-                  "host": [ "{{API_URL}}" ],
-                  "path": [ "partners", "{{partnerId}}", "info" ]
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "body": "{\r\n  \"id\": 1,\r\n  \"applicationId\": 1,\r\n  \"nif\": \"NIF-UTB-001\",\r\n  \"domaineActivite\": \"Banque\",\r\n  \"emailEntite\": \"contact@utb.tg\",\r\n  \"adresseEntite\": \"Lome\"\r\n}"
+              "body": "{\r\n  \"content\": [\r\n    {\r\n      \"applicationId\": 1,\r\n      \"applicationName\": \"UTB\",\r\n      \"info\": {\r\n        \"id\": 1,\r\n        \"applicationId\": 1,\r\n        \"nif\": \"NIF-UTB-001\",\r\n        \"domaineActivite\": \"Banque\",\r\n        \"emailEntite\": \"contact@utb.tg\",\r\n        \"adresseEntite\": \"Lome\"\r\n      }\r\n    }\r\n  ],\r\n  \"pageable\": {\r\n    \"pageNumber\": 0,\r\n    \"pageSize\": 10\r\n  },\r\n  \"totalElements\": 1,\r\n  \"totalPages\": 1\r\n}"
             }
           ]
         },
@@ -254,26 +180,6 @@
     {
       "name": "Transactions",
       "item": [
-        {
-          "name": "Create Transaction",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"partnerId\": 1,\r\n  \"ipAddress\": \"10.0.0.10\",\r\n  \"apiEndpoint\": \"/v1/kyc\",\r\n  \"amount\": 1000,\r\n  \"status\": \"VALIDATED\"\r\n}",
-              "options": { "raw": { "language": "json" } }
-            },
-            "url": {
-              "raw": "{{API_URL}}/transactions",
-              "host": [ "{{API_URL}}" ],
-              "path": [ "transactions" ]
-            }
-          },
-          "response": []
-        },
         {
           "name": "List Transactions",
           "request": {
@@ -369,26 +275,6 @@
       "name": "Tarification API",
       "item": [
         {
-          "name": "Create Pricing",
-          "request": {
-            "method": "POST",
-            "header": [
-              { "key": "Content-Type", "value": "application/json" }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"endpointName\": \"/v1/kyc\",\r\n  \"unitPrice\": 1000,\r\n  \"description\": \"Tarif KYC\"\r\n}",
-              "options": { "raw": { "language": "json" } }
-            },
-            "url": {
-              "raw": "{{API_URL}}/pricing",
-              "host": [ "{{API_URL}}" ],
-              "path": [ "pricing" ]
-            }
-          },
-          "response": []
-        },
-        {
           "name": "List Pricing",
           "request": {
             "method": "GET",
@@ -415,6 +301,58 @@
               "raw": "{{API_URL}}/dashboard",
               "host": [ "{{API_URL}}" ],
               "path": [ "dashboard" ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Partners Ranking",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/dashboard/partners-ranking",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "dashboard", "partners-ranking" ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delinquent Payments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/dashboard/delinquent-payments",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "dashboard", "delinquent-payments" ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Financial Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/dashboard/financial-summary",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "dashboard", "financial-summary" ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Transactions Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/dashboard/transactions-summary",
+              "host": [ "{{API_URL}}" ],
+              "path": [ "dashboard", "transactions-summary" ]
             }
           },
           "response": []

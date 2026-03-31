@@ -1,10 +1,14 @@
 package com.billing.billing_api.service;
 
+import com.billing.billing_api.dto.PartnerDTO;
 import com.billing.billing_api.dto.PartnerRequest;
 import com.billing.billing_api.dto.PartnerResponse;
 import com.billing.billing_api.entity.Partner;
 import com.billing.billing_api.mapper.PartnerMapper;
 import com.billing.billing_api.repository.PartnerRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -38,5 +42,20 @@ public class PartnerService {
                 .stream()
                 .map(PartnerMapper::toResponse)
                 .collect(Collectors.toList());
+    }
+
+    public Page<PartnerDTO> getPartners(String applicationName, int page, int size, String sortBy, String direction) {
+        Sort sort = "desc".equalsIgnoreCase(direction)
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+        PageRequest pageable = PageRequest.of(page, size, sort);
+
+        if (applicationName == null || applicationName.isBlank() || "null".equalsIgnoreCase(applicationName)) {
+            return partnerRepository.findAll(pageable).map(PartnerMapper::toDto);
+        }
+
+        return partnerRepository.findByApplicationNameContainingIgnoreCase(applicationName, pageable)
+                .map(PartnerMapper::toDto);
     }
 }
